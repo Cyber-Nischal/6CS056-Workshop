@@ -18,10 +18,36 @@ body {
     align-items: center;
 }
 
+.navbar .navbar-links {
+    display: flex;
+    align-items: center;
+}
+
 .navbar a {
     color: #ffffff;
     text-decoration: none;
     margin-left: 20px;
+}
+
+.navbar-user {
+    color: #d1d5db;
+    font-size: 14px;
+    margin-left: 20px;
+}
+
+.navbar-logout {
+    background: transparent;
+    border: 1px solid #9ca3af;
+    border-radius: 4px;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: 16px;
+    padding: 5px 10px;
+}
+
+.navbar-logout:hover {
+    background: #374151;
 }
 
 .navbar .brand {
@@ -96,6 +122,7 @@ td {
 
 .form-group input[type="text"],
 .form-group input[type="email"],
+.form-group input[type="password"],
 .form-group input[type="date"],
 .form-group input[type="number"],
 .form-group select,

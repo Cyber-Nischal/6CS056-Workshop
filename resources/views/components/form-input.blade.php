@@ -7,7 +7,7 @@
         type="{{ $type }}"
         id="{{ $name }}"
         name="{{ $name }}"
-        value="{{ old($name, $value) }}"
+        value="{{ $type === 'password' ? '' : old($name, $value) }}"
         {{ $attributes }}
     >
 
