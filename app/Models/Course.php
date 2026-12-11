@@ -20,4 +20,3 @@ class Course extends Model
         'is_active' => 'boolean',
     ];
 }
-
