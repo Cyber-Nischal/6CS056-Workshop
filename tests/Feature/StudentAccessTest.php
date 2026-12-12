@@ -29,7 +29,12 @@ class StudentAccessTest extends TestCase
         $this->actingAs($userA)
             ->get(route('students.index'))
             ->assertOk()
-            ->assertSee('Shared Student');
+            ->assertSee('<tbody id="student-table-body"></tbody>', false);
+
+        $this->actingAs($userA)
+            ->getJson(route('students.data'))
+            ->assertOk()
+            ->assertJsonFragment(['name' => 'Shared Student']);
 
         $this->actingAs($userA)
             ->get(route('students.show', $student))
@@ -79,7 +84,12 @@ class StudentAccessTest extends TestCase
         $this->actingAs($admin)
             ->get(route('students.index'))
             ->assertOk()
-            ->assertSee('Admin Managed Student');
+            ->assertSee('<tbody id="student-table-body"></tbody>', false);
+
+        $this->actingAs($admin)
+            ->getJson(route('students.data'))
+            ->assertOk()
+            ->assertJsonFragment(['name' => 'Admin Managed Student']);
 
         $this->actingAs($admin)
             ->get(route('students.show', $student))
