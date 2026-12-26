@@ -1,0 +1,100 @@
+{
+  "title": "Workshop 7: Usability Evaluation of Daraz and Amazon",
+  "placeholders": {
+    "name": "[STUDENT NAME]",
+    "student_id": "[STUDENT ID]",
+    "module": "[MODULE NAME]",
+    "date": "[DATE]"
+  },
+  "introduction": "This report evaluates the Daraz Nepal and Amazon desktop and mobile shopping experiences using Shneiderman's Eight Golden Rules and Nielsen's Ten Usability Heuristics. The evaluation combines visible-browser task attempts with a screenshot evidence set and only includes observations that could be confirmed.",
+  "method": "The evaluator used Playwright in a visible browser at 1366x768 and 390x844. For each site, home, search, no-result search, filters, product pages, cart operations, fake login/signup input, and the help centre were attempted. No real account, payment, order, OTP, or personal information was used. CAPTCHA or account-blocked flows were not bypassed.",
+  "shneiderman": [
+    {"number": 1, "name": "Strive for Consistency", "criteria": "Are layouts, colours, typography, terminology, buttons, icons, and interactions consistent?"},
+    {"number": 2, "name": "Seek Universal Usability", "criteria": "Is the interface usable across abilities, experience levels, devices, and backgrounds?"},
+    {"number": 3, "name": "Offer Informative Feedback", "criteria": "Does the system provide appropriate success, error, loading, and status feedback?"},
+    {"number": 4, "name": "Design Dialogues to Yield Closure", "criteria": "Do interactions have clear beginnings and meaningful completion messages?"},
+    {"number": 5, "name": "Prevent Errors", "criteria": "Does the application minimise mistakes through validation, constraints, and confirmation?"},
+    {"number": 6, "name": "Permit Easy Reversal of Actions", "criteria": "Can users undo, cancel, go back, or recover from unintended actions?"},
+    {"number": 7, "name": "Keep Users in Control", "criteria": "Can users initiate actions, navigate freely, cancel operations, and avoid surprises?"},
+    {"number": 8, "name": "Reduce Short-Term Memory Load", "criteria": "Does the interface keep relevant options and context visible without unnecessary recall?"}
+  ],
+  "nielsen": [
+    {"number": 1, "name": "Visibility of System Status", "criteria": "Does the system keep users informed through loading, progress, and status messages?"},
+    {"number": 2, "name": "Match Between System and the Real World", "criteria": "Does the interface use familiar language and a natural information order?"},
+    {"number": 3, "name": "User Control and Freedom", "criteria": "Can users undo, cancel, and exit unwanted actions easily?"},
+    {"number": 4, "name": "Consistency and Standards", "criteria": "Are elements, terminology, icons, and interactions consistent and platform-conventional?"},
+    {"number": 5, "name": "Error Prevention", "criteria": "Does the interface prevent problems through constraints, defaults, validation, and confirmation?"},
+    {"number": 6, "name": "Recognition Rather Than Recall", "criteria": "Are options and instructions visible so users do not need to remember information?"},
+    {"number": 7, "name": "Flexibility and Efficiency of Use", "criteria": "Does the interface accommodate novice and experienced users with efficient routes?"},
+    {"number": 8, "name": "Aesthetic and Minimalist Design", "criteria": "Is the interface visually clear and free from distracting or irrelevant content?"},
+    {"number": 9, "name": "Help Users Recognise, Diagnose, and Recover from Errors", "criteria": "Are errors plain, useful, and accompanied by recovery guidance?"},
+    {"number": 10, "name": "Help and Documentation", "criteria": "Is relevant help easy to find and understand?"}
+  ],
+  "sites": {
+    "daraz": {
+      "name": "Daraz",
+      "method": "Tested on the live Daraz Nepal home and search, category/filter pages, product page, login/signup, and help paths.",
+      "shneiderman": [
+        {"number": 1, "score": 4, "observation": "Orange branding, repeated card layouts, and familiar cart/search controls remained consistent across the home and search screenshots.", "evidence": "daraz-01-home-desktop-1366x768.png; daraz-02-search-desktop-1366x768.png", "suggestion": "Standardise occasional mixed card density and footer spacing on smaller screens."},
+        {"number": 2, "score": 3, "observation": "Desktop and mobile layouts are usable, but the mobile view is a long, compressed catalogue and some desktop filter areas can occupy too much space.", "evidence": "daraz-04-home-mobile-390x844.png; daraz-05-filter-page-desktop-1366x768.png", "suggestion": "Improve touch targets and offer a compact filter drawer with persistent result counts."},
+        {"number": 3, "score": 4, "observation": "Search returned a count and updated product cards, while filter selections and account states showed visible system context.", "evidence": "daraz-02-search-desktop-1366x768.png; daraz-06-filter-applied-desktop-1366x768.png", "suggestion": "Keep result-count and loading feedback in place while slower pages refresh."},
+        {"number": 4, "score": null, "observation": "NEEDS MANUAL CHECK - A completed cart checkout was not allowed because that would require account/payment steps.", "evidence": "daraz-09-cart-desktop-1366x768.png", "suggestion": "Verify checkout and post-add-to-cart confirmations with a manual test account."},
+        {"number": 5, "score": 3, "observation": "The signup form separates phone, verification code, password, name and birthday fields, but fake login submission did not provide a clearly confirmed validation state.", "evidence": "daraz-12-login-validation-desktop-1366x768.png; daraz-13-signup-desktop-1366x768.png", "suggestion": "Show field-level validation immediately and explain verification or password requirements before submission."},
+        {"number": 6, "score": null, "observation": "NEEDS MANUAL CHECK - Cart remove/undo and quantity changes could not be completed safely in a guest or blocked session.", "evidence": "daraz-09-cart-desktop-1366x768.png", "suggestion": "Add a visible Undo action after removal and retain quantity controls with confirmation."},
+        {"number": 7, "score": 4, "observation": "Navigation, category browsing, search and account entry remain accessible; the interface did not force an apparent redirect while browsing.", "evidence": "daraz-01-home-desktop-1366x768.png; daraz-07-product-desktop-1366x768.png", "suggestion": "Make cart and account exit actions more consistently visible on mobile."},
+        {"number": 8, "score": 4, "observation": "Search terms, category filters, and product information remain visible within the shopping task.", "evidence": "daraz-02-search-desktop-1366x768.png; daraz-05-filter-page-desktop-1366x768.png", "suggestion": "Use an always-visible applied-filter summary and active breadcrumb."}
+      ],
+      "nielsen": [
+        {"number": 1, "score": 3, "observation": "Search, filter and product pages show useful content state, but cart/help paths returned loading or error presentations in this environment.", "evidence": "daraz-02-search-desktop-1366x768.png; daraz-10-help-desktop-1366x768.png", "suggestion": "Use explicit loading skeletons and retry states for slow or failed help/cart requests."},
+        {"number": 2, "score": 4, "observation": "Shopping terms, category names and product cards follow familiar e-commerce conventions.", "evidence": "daraz-01-home-desktop-1366x768.png", "suggestion": "Clarify promotional abbreviations and delivery labels."},
+        {"number": 3, "score": null, "observation": "NEEDS MANUAL CHECK - Undo, quantity and removal controls were not safely testable without an account/cart session.", "evidence": "daraz-09-cart-desktop-1366x768.png", "suggestion": "Provide visible remove, undo, and back controls."},
+        {"number": 4, "score": 4, "observation": "Daraz's orange/white palette and common header, search and card conventions were maintained.", "evidence": "daraz-01-home-desktop-1366x768.png; daraz-02-search-desktop-1366x768.png", "suggestion": "Unify date, price and error formatting across account and checkout surfaces."},
+        {"number": 5, "score": 3, "observation": "The signup form includes separate required fields and sends SMS verification, but fake login did not show a clear inline outcome.", "evidence": "daraz-11-login-desktop-1366x768.png; daraz-13-signup-desktop-1366x768.png", "suggestion": "Validate format and required fields inline before submission."},
+        {"number": 6, "score": 4, "observation": "Categories, search suggestions, filter labels and product details reduce the need to remember previous choices.", "evidence": "daraz-05-filter-page-desktop-1366x768.png", "suggestion": "Keep applied filters visible in a sticky summary."},
+        {"number": 7, "score": 4, "observation": "Search, category links, filter sidebars and account entry support both quick browsing and structured discovery.", "evidence": "daraz-02-search-desktop-1366x768.png; daraz-05-filter-page-desktop-1366x768.png", "suggestion": "Add keyboard shortcuts or saved searches for experienced shoppers."},
+        {"number": 8, "score": 3, "observation": "Product cards are information-dense and the long mobile/desktop pages include many repeated modules.", "evidence": "daraz-01-home-desktop-1366x768.png; daraz-04-home-mobile-390x844.png", "suggestion": "Reduce repeated promotions and increase spacing for scanability."},
+        {"number": 9, "score": 3, "observation": "The no-result query state offered a recognizable search result page, though the environment showed no dedicated recovery message.", "evidence": "daraz-03-no-result-desktop-1366x768.png", "suggestion": "Add an explicit no-result message with clear spelling and category suggestions."},
+        {"number": 10, "score": 4, "observation": "The help centre and footer expose customer care links and help resources.", "evidence": "daraz-10-help-desktop-1366x768.png", "suggestion": "Improve page availability and show search results within the help centre."}
+      ],
+      "strengths": ["Strong visual consistency for shopping cards and navigation.", "Clear category, search and filter structure.", "Responsive home layout at mobile width.", "Visible signup fields and multiple help resources."],
+      "weaknesses": ["Cart/checkout reversal actions could not be verified safely.", "Dense promotions and long page layouts reduce scanability.", "Some account/help states are not reliably clear in the tested environment.", "Applied-filter and result-state feedback could be more explicit."]
+    },
+    "amazon": {
+      "name": "Amazon",
+      "method": "Tested on the live Amazon home, search, filters, cart, login, and help paths. Bot checks and unavailable pages prevented some deeper product/cart flows.",
+      "shneiderman": [
+        {"number": 1, "score": 4, "observation": "Amazon's navigation, search and shopping card conventions remained consistent across the home and search pages.", "evidence": "amazon-01-home-desktop-1366x768.png; amazon-02-search-desktop-1366x768.png", "suggestion": "Reduce banner-dependent layout changes between region and signed-out states."},
+        {"number": 2, "score": 2, "observation": "A region shipping popup appeared and Amazon interrupted the no-result flow with a continuation check, which may confuse some users or devices.", "evidence": "amazon-03-no-result-desktop-1366x768.png; amazon-04-home-mobile-390x844.png", "suggestion": "Keep regional-context dialogs brief, dismissible and repeatable from account settings."},
+        {"number": 3, "score": 3, "observation": "Search results, shipping notices and the help centre displayed clear page or status content before account barriers.", "evidence": "amazon-02-search-desktop-1366x768.png; amazon-10-help-desktop-1366x768.png", "suggestion": "Present a persistent progress state for slow searches and account transitions."},
+        {"number": 4, "score": null, "observation": "NEEDS MANUAL CHECK - Cart closure and successful add-to-cart confirmation could not be completed because no item/cart session was available.", "evidence": "amazon-09-cart-desktop-1366x768.png", "suggestion": "Confirm add-to-cart closure and quantity confirmation in a manual signed-in session."},
+        {"number": 5, "score": 3, "observation": "Amazon provided explicit shipping context and an empty-cart state; fake login reached a blocked or unavailable page rather than a usable validation flow.", "evidence": "amazon-09-cart-desktop-1366x768.png; amazon-11-login-validation-desktop-1366x768.png", "suggestion": "Use consistent inline account validation and avoid routing fake input to unrelated error pages."},
+        {"number": 6, "score": null, "observation": "NEEDS MANUAL CHECK - Remove, undo and quantity reversal were not available in the confirmed empty-cart view.", "evidence": "amazon-09-cart-desktop-1366x768.png", "suggestion": "Test removal, quantity changes and undo in an account-backed cart."},
+        {"number": 7, "score": 4, "observation": "The interface provides broad navigation, account/cart shortcuts, category discovery and an obvious home escape.", "evidence": "amazon-01-home-desktop-1366x768.png", "suggestion": "Make bot/check interruption and region-change actions less disruptive."},
+        {"number": 8, "score": 4, "observation": "Search terms, filters and result metadata are visible without requiring users to recall which search launched the page.", "evidence": "amazon-05-filter-page-desktop-1366x768.png", "suggestion": "Place applied-filter summary and sorting context nearer the top of mobile results."}
+      ],
+      "nielsen": [
+        {"number": 1, "score": 3, "observation": "Search and cart pages communicate state, while account/no-result attempts were interrupted by check or unavailable-page states.", "evidence": "amazon-03-no-result-desktop-1366x768.png; amazon-11-login-validation-desktop-1366x768.png", "suggestion": "Explain bot/check and unavailable-page states clearly and offer a return/retry route."},
+        {"number": 2, "score": 4, "observation": "Amazon uses familiar shopping language, prices, category names and account/cart labels.", "evidence": "amazon-01-home-desktop-1366x768.png", "suggestion": "Keep regional currency and shipping language consistent."},
+        {"number": 3, "score": 3, "observation": "Clear home and account links provide exit routes, but cart and login flows did not expose a verified undo action.", "evidence": "amazon-09-cart-desktop-1366x768.png", "suggestion": "Keep undo and back actions visible in cart, account and bot-check transitions."},
+        {"number": 4, "score": 4, "observation": "Amazon used consistent navigation, search, product and footer conventions across observed pages.", "evidence": "amazon-01-home-desktop-1366x768.png; amazon-02-search-desktop-1366x768.png", "suggestion": "Unify the styling of region popups and interrupted flow pages."},
+        {"number": 5, "score": null, "observation": "NEEDS MANUAL CHECK - Fake login reached an unavailable/blocked route rather than an observable validation result.", "evidence": "amazon-11-login-validation-desktop-1366x768.png", "suggestion": "Retest validation with manual CAPTCHA completion and document field-level errors."},
+        {"number": 6, "score": 4, "observation": "Search, filter, category and account options were visible during browsing.", "evidence": "amazon-05-filter-page-desktop-1366x768.png", "suggestion": "Preserve selected filters and sort state more visibly on mobile."},
+        {"number": 7, "score": 4, "observation": "Category navigation, search and account tools support both casual and repeat users.", "evidence": "amazon-01-home-desktop-1366x768.png", "suggestion": "Provide a compact mobile search history and saved filter options."},
+        {"number": 8, "score": 3, "observation": "The home and search pages are highly dense, with many repeated modules and promotions.", "evidence": "amazon-01-home-desktop-1366x768.png; amazon-02-search-desktop-1366x768.png", "suggestion": "Use clearer hierarchy and reduce lower-priority modules on mobile."},
+        {"number": 9, "score": null, "observation": "NEEDS MANUAL CHECK - The no-result path showed a bot continuation check rather than a verified plain-language no-result recovery message.", "evidence": "amazon-03-no-result-desktop-1366x768.png", "suggestion": "Test and document no-result recovery after manual CAPTCHA completion."},
+        {"number": 10, "score": 4, "observation": "Customer Service is prominent and links to account, orders, returns and help topics.", "evidence": "amazon-10-help-desktop-1366x768.png", "suggestion": "Improve the destination consistency of help links and provide in-page search."}
+      ],
+      "strengths": ["Strong recognition through consistent navigation and industry-standard labels.", "Powerful category/search/filter structure.", "Clear account and customer-service entry points.", "Dense but structured product and help information."],
+      "weaknesses": ["Bot/regional interruptions limited several task flows.", "No-result, login and cart actions could not all be verified safely.", "Search and home pages can feel visually dense.", "Mobile and interrupted-flow feedback need stronger simplification."]
+    }
+  },
+  "comparison": "Daraz demonstrated a more direct live shopping and form experience in the tested environment, while Amazon provided stronger navigation conventions and help entry points but was more frequently interrupted by regional and bot-check states.",
+  "recommendations": [
+    {"rank": 1, "site": "Both", "recommendation": "Use persistent, plain-language applied-filter and result-status summaries.", "evidence": "daraz-05-filter-page-desktop-1366x768.png; amazon-05-filter-page-desktop-1366x768.png"},
+    {"rank": 2, "site": "Both", "recommendation": "Add explicit loading, no-result, retry and recovery states for account and shopping actions.", "evidence": "daraz-03-no-result-desktop-1366x768.png; amazon-03-no-result-desktop-1366x768.png"},
+    {"rank": 3, "site": "Daraz", "recommendation": "Add inline validation and visible password/phone requirements before signup submission.", "evidence": "daraz-13-signup-desktop-1366x768.png"},
+    {"rank": 4, "site": "Amazon", "recommendation": "Make region and human-check interruptions shorter, explainable and easy to dismiss or retry.", "evidence": "amazon-03-no-result-desktop-1366x768.png"},
+    {"rank": 5, "site": "Both", "recommendation": "Provide visible quantity, remove and undo controls in the cart.", "evidence": "daraz-09-cart-desktop-1366x768.png; amazon-09-cart-desktop-1366x768.png"}
+  ],
+  "conclusion": "The evaluation shows that both platforms have mature, recognizable shopping structures. Daraz's strongest evidence is live search/filter usability and mobile reach; Amazon's is standard navigation and customer-service discoverability. The most important improvements are resilient feedback, transparent reversal, inline validation and less disruptive interrupted-flow handling."
+}

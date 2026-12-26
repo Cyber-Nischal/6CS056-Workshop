@@ -12,7 +12,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="min-h-screen bg-gray-50 font-sans text-gray-900">
+<body class="min-h-screen overflow-x-hidden bg-gray-50 font-sans text-gray-900">
 
     <div class="flex min-h-screen flex-col">
         <x-navbar />

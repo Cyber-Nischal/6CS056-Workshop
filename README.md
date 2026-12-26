@@ -56,3 +56,28 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Workshop 7: Usability Evaluation
+
+Workshop 7 adds a public usability evaluation for Daraz and Amazon using Shneiderman's Eight Golden Rules and Nielsen's Ten Usability Heuristics.
+
+### Setup
+
+```bash
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+npm run build
+```
+
+### Run
+
+```bash
+php artisan serve
+```
+
+Open `http://127.0.0.1:8000/evaluation`.
+
+The page includes the report matrices, screenshot evidence, comparison, recommendations and conclusion. The Word report is available from the "Download Word report" button and is also saved at `docs/Workshop_7_Evaluation_Report.docx`.
