@@ -1,10 +1,10 @@
 {
   "title": "Workshop 7: Usability Evaluation of Daraz and Amazon",
   "placeholders": {
-    "name": "[STUDENT NAME]",
-    "student_id": "[STUDENT ID]",
-    "module": "[MODULE NAME]",
-    "date": "[DATE]"
+    "name": "Nischal",
+    "student_id": "2510336",
+    "module": "6CS056",
+    "date": "26 December 2026"
   },
   "introduction": "This report evaluates the Daraz Nepal and Amazon desktop and mobile shopping experiences using Shneiderman's Eight Golden Rules and Nielsen's Ten Usability Heuristics. The evaluation combines visible-browser task attempts with a screenshot evidence set and only includes observations that could be confirmed.",
   "method": "The evaluator used Playwright in a visible browser at 1366x768 and 390x844. For each site, home, search, no-result search, filters, product pages, cart operations, fake login/signup input, and the help centre were attempted. No real account, payment, order, OTP, or personal information was used. CAPTCHA or account-blocked flows were not bypassed.",
